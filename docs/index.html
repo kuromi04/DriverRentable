@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriverRentable Colombia — Semáforo de Ganancias para Conductores</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --gold: #f5c542;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+    header {
+      text-align: center;
+      padding: 48px 20px;
+      background: linear-gradient(135deg, #0f2922, #111827);
+      border: 1px solid #1f2937;
+      border-radius: 24px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      border: 1px solid var(--emerald);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 2.4rem; margin-bottom: 12px; }
+    .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0 auto 24px; }
+    .cta {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: transform 0.15s ease;
+    }
+    .cta:hover { transform: scale(1.03); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card h3 { color: var(--emerald); margin-bottom: 8px; font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">🇨🇴 Colombia (COP) • DiDi • Uber • inDrive</div>
+      <h1>🚗💵 DriverRentable</h1>
+      <p class="subtitle">
+        Calcula la rentabilidad real de cada viaje en tiempo real descontando gasolina según tu vehículo.
+        Decide al instante: <strong>ACEPTAR</strong> o <strong>RECHAZAR</strong>.
+      </p>
+      <a class="cta" href="https://github.com/kuromi04/DriverRentable">Ver Repositorio en GitHub</a>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h3>🟢🔴 Semáforo Flotante</h3>
+        <p>Aviso en tiempo real encima de DiDi, Uber e inDrive con tarifa neta por km y por hora.</p>
+      </div>
+      <div class="card">
+        <h3>⛽ Descuento de Gasolina</h3>
+        <p>Configura el motor/rendimiento (km/galón) y precio del galón en COP para ver tu ganancia neta.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Perfiles Rápidos</h3>
+        <p>Elige entre Económico, Estándar o Exigente con un toque, sin hacer cálculos manuales.</p>
+      </div>
+    </section>
+
+    <footer>
+      Hecho para conductores en Colombia • Open Source en GitHub
+    </footer>
+  </div>
+</body>
+</html>
