@@ -1,6 +1,6 @@
 # 🚗💵 DriverRentable Colombia (COP)
 
-Calculadora de rentabilidad en tiempo real para conductores de **DiDi**, **Uber**, **inDrive** y **Cabify** en Colombia.
+Calculadora de rentabilidad en tiempo real para conductores de **DiDi**, **Uber** y **inDrive** en Colombia.
 
 ## ✨ Características principales
 - 🟢🔴 **Semáforo flotante en tiempo real (ACEPTAR / RECHAZAR):** Evalúa cada viaje al instante sobre otras apps.

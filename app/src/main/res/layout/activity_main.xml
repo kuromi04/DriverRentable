@@ -287,6 +287,23 @@
                     android:hint="Ej. 3.0"
                     android:inputType="numberDecimal" />
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Filtro de zonas permitidas (separadas por coma)"
+                    android:textColor="#E2E8F0"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#94A3B8"
+                    android:id="@+id/etAllowedZones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Ej. Chapinero, Usaquén, Poblado (vacío = todas)"
+                    android:inputType="text" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSaveTargets"
                     android:layout_width="match_parent"

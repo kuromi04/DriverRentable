@@ -19,6 +19,7 @@ import com.driverrentable.app.model.RideApp
 import com.driverrentable.app.model.TripOffer
 import com.driverrentable.app.overlay.FloatingVerdictOverlay
 import com.driverrentable.app.service.ScreenCaptureService
+import com.driverrentable.app.update.AppUpdateChecker
 
 class MainActivity : AppCompatActivity() {
 
@@ -51,6 +52,7 @@ class MainActivity : AppCompatActivity() {
         overlay = FloatingVerdictOverlay(this)
 
         applyToInputs(TargetsStore.load(this))
+        AppUpdateChecker.checkForUpdates(this)
 
         binding.btnEngineMoto.setOnClickListener {
             binding.etKmPerGallon.setText("90")
@@ -157,7 +159,8 @@ class MainActivity : AppCompatActivity() {
         minPerHour = binding.etMinHour.text.toString().toDoubleOrNull() ?: 25000.0,
         maxPickupKm = binding.etMaxPickup.text.toString().toDoubleOrNull() ?: 3.0,
         kmPerGallon = binding.etKmPerGallon.text.toString().toDoubleOrNull() ?: 45.0,
-        fuelPricePerGallon = binding.etFuelPrice.text.toString().toDoubleOrNull() ?: 15800.0
+        fuelPricePerGallon = binding.etFuelPrice.text.toString().toDoubleOrNull() ?: 15800.0,
+        allowedZones = binding.etAllowedZones.text.toString().trim()
     )
 
     private fun applyToInputs(t: DriverTargets) {
@@ -166,5 +169,6 @@ class MainActivity : AppCompatActivity() {
         binding.etMaxPickup.setText(t.maxPickupKm.toString())
         binding.etKmPerGallon.setText(t.kmPerGallon.toInt().toString())
         binding.etFuelPrice.setText(t.fuelPricePerGallon.toInt().toString())
+        binding.etAllowedZones.setText(t.allowedZones)
     }
 }

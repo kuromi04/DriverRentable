@@ -1,0 +1,6 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "changelog": "Versión inicial de DriverRentable Colombia con semáforo flotante, cálculo de gasolina en COP y lectura OCR + Accesibilidad.",
+  "downloadUrl": "https://github.com/kuromi04/DriverRentable/releases/latest"
+}

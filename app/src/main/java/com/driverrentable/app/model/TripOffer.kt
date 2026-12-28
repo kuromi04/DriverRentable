@@ -9,7 +9,6 @@ enum class RideApp(val displayName: String) {
     UBER("Uber"),
     DIDI("DiDi"),
     INDRIVE("inDrive"),
-    CABIFY("Cabify"),
     UNKNOWN("Desconocida");
 
     companion object {
@@ -18,8 +17,7 @@ enum class RideApp(val displayName: String) {
             return when {
                 p.contains("uber") -> UBER
                 p.contains("didi") || p.contains("xiaojukeji") || p.contains("digitalglobal") -> DIDI
-                p.contains("indriver") -> INDRIVE
-                p.contains("cabify") -> CABIFY
+                p.contains("indriver") || p.contains("indrive") -> INDRIVE
                 else -> UNKNOWN
             }
         }
@@ -40,7 +38,8 @@ data class DriverTargets(
     val minPerHour: Double = 25000.0,
     val maxPickupKm: Double = 3.0,
     val kmPerGallon: Double = 45.0,
-    val fuelPricePerGallon: Double = 15800.0
+    val fuelPricePerGallon: Double = 15800.0,
+    val allowedZones: String = ""
 )
 
 data class EvaluationResult(

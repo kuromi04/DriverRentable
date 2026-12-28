@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">DriverRentable</string>
     <string name="accessibility_service_label">DriverRentable - Lector de Viajes</string>
-    <string name="accessibility_service_desc">Lee las ofertas de viaje en pantalla (Uber, DiDi, inDrive, Cabify) para calcular rentabilidad en tiempo real.</string>
+    <string name="accessibility_service_desc">Lee las ofertas de viaje en pantalla (Uber, DiDi, inDrive) para calcular rentabilidad en tiempo real.</string>
 </resources>

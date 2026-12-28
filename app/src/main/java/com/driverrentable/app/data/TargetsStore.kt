@@ -10,6 +10,7 @@ object TargetsStore {
     private const val KEY_MAX_PICKUP = "max_pickup_km"
     private const val KEY_KM_PER_GAL = "km_per_gallon"
     private const val KEY_FUEL_PRICE = "fuel_price_per_gallon"
+    private const val KEY_ALLOWED_ZONES = "allowed_zones"
 
     fun load(context: Context): DriverTargets {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -18,7 +19,8 @@ object TargetsStore {
             minPerHour = p.getFloat(KEY_MIN_HOUR, 25000f).toDouble(),
             maxPickupKm = p.getFloat(KEY_MAX_PICKUP, 3.0f).toDouble(),
             kmPerGallon = p.getFloat(KEY_KM_PER_GAL, 45.0f).toDouble(),
-            fuelPricePerGallon = p.getFloat(KEY_FUEL_PRICE, 15800.0f).toDouble()
+            fuelPricePerGallon = p.getFloat(KEY_FUEL_PRICE, 15800.0f).toDouble(),
+            allowedZones = p.getString(KEY_ALLOWED_ZONES, "").orEmpty()
         )
     }
 
@@ -29,6 +31,7 @@ object TargetsStore {
             .putFloat(KEY_MAX_PICKUP, targets.maxPickupKm.toFloat())
             .putFloat(KEY_KM_PER_GAL, targets.kmPerGallon.toFloat())
             .putFloat(KEY_FUEL_PRICE, targets.fuelPricePerGallon.toFloat())
+            .putString(KEY_ALLOWED_ZONES, targets.allowedZones.trim())
             .apply()
     }
 }
