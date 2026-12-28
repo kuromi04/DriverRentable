@@ -1,6 +1,6 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "changelog": "Versión inicial de DriverRentable Colombia con semáforo flotante, cálculo de gasolina en COP y lectura OCR + Accesibilidad.",
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "changelog": "Corrección de lectura de distancias (m vs km), eliminación de duplicados en DiDi Pon Tu Precio, ignorar premios/bonos, pausa real del semáforo al detener lectura y mejora en filtro de barrios/zonas.",
   "downloadUrl": "https://github.com/kuromi04/DriverRentable/releases/latest"
 }

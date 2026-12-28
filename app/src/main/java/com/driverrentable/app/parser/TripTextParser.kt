@@ -5,14 +5,15 @@ import com.driverrentable.app.model.TripOffer
 
 object TripTextParser {
 
-    // Soporta formatos COP prefijo ($12.500, COP 15.000, COL$15.000) y sufijo de inDrive (11.350 COL$, 25.000 COP)
     private val fareRegex = Regex(
-        """(?:COL\s*\$|\$|COP)\s*([0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{3,7})|([0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{4,7})\s*(?:COL\s*\$|COP|\$)""",
+        """(?<!\+)(?:COL\s*\$|\$|COP)\s*([0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{3,7})|([0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{4,7})\s*(?:COL\s*\$|COP|\$)""",
         RegexOption.IGNORE_CASE
     )
-    private val kmRegex = Regex("""~?\s*([0-9]+(?:[.,][0-9]+)?)\s*km\b""", RegexOption.IGNORE_CASE)
-    private val mRegex = Regex("""~?\s*([0-9]+)\s*(?:metros?|m)\b""", RegexOption.IGNORE_CASE)
-    private val minRegex = Regex("""~?\s*([0-9]+)\s*(?:min|mins|m\.)\b""", RegexOption.IGNORE_CASE)
+    private val distRegex = Regex(
+        """~?\s*([0-9]+(?:[.,][0-9]+)?)\s*(km|metros?|m)\b""",
+        RegexOption.IGNORE_CASE
+    )
+    private val minRegex = Regex("""~?\s*([0-9]+)\s*(?:min|mins)\b""", RegexOption.IGNORE_CASE)
 
     fun parse(app: RideApp, text: String): TripOffer? = parseAll(app, text).firstOrNull()
 
@@ -23,14 +24,18 @@ object TripTextParser {
     fun parseAll(app: RideApp, text: String): List<TripOffer> {
         if (text.isBlank()) return emptyList()
 
-        // Ignorar texto del propio semáforo flotante para no re-leerlo en OCR
+        // Ignorar texto del propio semáforo flotante, premios y botones de contraoferta
         val cleanText = text.lines()
             .filterNot { line ->
                 line.contains("Gasolina:", ignoreCase = true) ||
                     line.contains("ACEPTAR •", ignoreCase = true) ||
                     line.contains("RECHAZAR •", ignoreCase = true) ||
                     line.contains("servicios en lista", ignoreCase = true) ||
-                    line.contains("(Neto)", ignoreCase = true)
+                    line.contains("(Neto)", ignoreCase = true) ||
+                    line.contains("por renta", ignoreCase = true) ||
+                    line.contains("Premio (", ignoreCase = true) ||
+                    line.trim().startsWith("Aceptar $", ignoreCase = true) ||
+                    line.trim().startsWith("Aceptar COP", ignoreCase = true)
             }
             .joinToString("\n")
 
@@ -79,16 +84,14 @@ object TripTextParser {
                 )
             )
         }
-        return offers
+        return offers.distinctBy { "${it.fare}:${"%.1f".format(it.pickupDistanceKm)}:${"%.1f".format(it.totalDistanceKm)}" }
     }
 
     private fun extractDistancesKm(chunk: String): List<Double> {
-        val list = kmRegex.findAll(chunk)
-            .mapNotNull { it.groupValues[1].replace(",", ".").toDoubleOrNull() }
-            .toMutableList()
-        mRegex.findAll(chunk)
-            .mapNotNull { it.groupValues[1].toDoubleOrNull()?.div(1000.0) }
-            .forEach { list.add(it) }
-        return list
+        return distRegex.findAll(chunk).mapNotNull { match ->
+            val value = match.groupValues[1].replace(",", ".").toDoubleOrNull() ?: return@mapNotNull null
+            val unit = match.groupValues[2].lowercase()
+            if (unit == "km") value else value / 1000.0
+        }.toList()
     }
 }

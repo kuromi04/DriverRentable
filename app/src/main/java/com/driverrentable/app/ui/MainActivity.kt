@@ -19,6 +19,7 @@ import com.driverrentable.app.model.RideApp
 import com.driverrentable.app.model.TripOffer
 import com.driverrentable.app.overlay.FloatingVerdictOverlay
 import com.driverrentable.app.service.ScreenCaptureService
+import com.driverrentable.app.service.TripAccessibilityService
 import com.driverrentable.app.update.AppUpdateChecker
 
 class MainActivity : AppCompatActivity() {
@@ -117,14 +118,21 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnStartOcr.setOnClickListener {
             animateBounce(it)
+            getSharedPreferences(TripAccessibilityService.PREFS_NAME, MODE_PRIVATE).edit()
+                .putBoolean(TripAccessibilityService.KEY_READING_ENABLED, true)
+                .apply()
             val mgr = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
             projectionLauncher.launch(mgr.createScreenCaptureIntent())
         }
 
         binding.btnStopOcr.setOnClickListener {
             animateBounce(it)
+            getSharedPreferences(TripAccessibilityService.PREFS_NAME, MODE_PRIVATE).edit()
+                .putBoolean(TripAccessibilityService.KEY_READING_ENABLED, false)
+                .apply()
+            TripAccessibilityService.hideOverlayIfRunning()
             stopService(Intent(this, ScreenCaptureService::class.java))
-            Toast.makeText(this, "Lectura OCR desactivada", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Lectura y semáforo detenidos", Toast.LENGTH_SHORT).show()
         }
 
         binding.btnTestOverlay.setOnClickListener {

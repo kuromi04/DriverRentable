@@ -28,11 +28,18 @@ class TripAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        instance = this
         overlay = FloatingVerdictOverlay(this)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (!FreemiumManager.canUse(FreemiumManager.Feature.REALTIME_OVERLAY)) return
+        val enabled = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+            .getBoolean(KEY_READING_ENABLED, true)
+        if (!enabled) {
+            if (::overlay.isInitialized) overlay.hide()
+            return
+        }
 
         val roots = mutableListOf<AccessibilityNodeInfo>()
         rootInActiveWindow?.let { roots.add(it) }
@@ -141,6 +148,7 @@ class TripAccessibilityService : AccessibilityService() {
     }
 
     override fun onDestroy() {
+        if (instance == this) instance = null
         if (::overlay.isInitialized) overlay.hide()
         super.onDestroy()
     }
@@ -160,5 +168,16 @@ class TripAccessibilityService : AccessibilityService() {
 
     companion object {
         private const val SCREENSHOT_COOLDOWN_MS = 1800L
+        const val PREFS_NAME = "driver_rentable_prefs"
+        const val KEY_READING_ENABLED = "reading_enabled"
+        @Volatile
+        private var instance: TripAccessibilityService? = null
+
+        fun hideOverlayIfRunning() {
+            instance?.let { svc ->
+                svc.lastSignature = ""
+                if (svc::overlay.isInitialized) svc.overlay.hide()
+            }
+        }
     }
 }

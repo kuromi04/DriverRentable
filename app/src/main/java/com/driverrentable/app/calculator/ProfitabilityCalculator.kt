@@ -14,7 +14,7 @@ object ProfitabilityCalculator {
     }
 
     private fun isInsideAllowedZones(rawText: String, allowedZones: String): Boolean {
-        val zones = allowedZones.split(",")
+        val zones = allowedZones.split(",", ";", "\n")
             .map { normalize(it.trim()) }
             .filter { it.isNotEmpty() }
         if (zones.isEmpty()) return true
