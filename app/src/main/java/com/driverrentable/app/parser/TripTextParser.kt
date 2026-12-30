@@ -34,6 +34,8 @@ object TripTextParser {
                     line.contains("(Neto)", ignoreCase = true) ||
                     line.contains("por renta", ignoreCase = true) ||
                     line.contains("Premio (", ignoreCase = true) ||
+                    line.contains("zona válida", ignoreCase = true) ||
+                    line.trim().startsWith("+$") ||
                     line.trim().startsWith("Aceptar $", ignoreCase = true) ||
                     line.trim().startsWith("Aceptar COP", ignoreCase = true)
             }
@@ -65,11 +67,12 @@ object TripTextParser {
 
             if (kmList.isEmpty()) continue
 
-            val pickupKm = if (kmList.size >= 2) kmList.first() else 0.0
-            val totalKm = if (kmList.size >= 2) kmList.sum() else kmList.first()
+            val pickupKm = if (kmList.size >= 2) kmList[0] else 0.0
+            val totalKm = if (kmList.size >= 2) kmList[0] + kmList[1] else kmList[0]
 
             val minValues = minRegex.findAll(afterChunk)
                 .mapNotNull { it.groupValues[1].toIntOrNull() }
+                .take(2)
                 .toList()
             val totalMin = minValues.sum().takeIf { it > 0 } ?: 12
 

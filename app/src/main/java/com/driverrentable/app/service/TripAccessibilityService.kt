@@ -154,7 +154,7 @@ class TripAccessibilityService : AccessibilityService() {
     }
 
     private fun collectText(node: AccessibilityNodeInfo?, out: StringBuilder) {
-        if (node == null) return
+        if (node == null || !node.isVisibleToUser) return
         node.text?.let {
             if (it.isNotBlank()) out.append(it).append('\n')
         }

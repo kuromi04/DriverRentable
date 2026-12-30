@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "changelog": "Corrección de lectura de distancias (m vs km), eliminación de duplicados en DiDi Pon Tu Precio, ignorar premios/bonos, pausa real del semáforo al detener lectura y mejora en filtro de barrios/zonas.",
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "changelog": "Filtrado de nodos ocultos en listas (isVisibleToUser), corrección de suma de distancias y duración en el parser (evita $/km erróneos), y bloqueo reforzado de tarjetas de premios/bonos.",
   "downloadUrl": "https://github.com/kuromi04/DriverRentable/releases/latest"
 }
