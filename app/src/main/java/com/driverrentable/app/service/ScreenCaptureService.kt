@@ -44,6 +44,7 @@ class ScreenCaptureService : Service() {
     private var virtualDisplay: VirtualDisplay? = null
     private var imageReader: ImageReader? = null
     private var isProcessing = false
+    private var isActive = false
     private var lastSignature = ""
 
     private val scanRunnable = object : Runnable {
@@ -125,11 +126,19 @@ class ScreenCaptureService : Service() {
         )
 
         handler.removeCallbacks(scanRunnable)
+        isActive = true
         handler.postDelayed(scanRunnable, 1000L)
     }
 
+    private fun isReadingEnabled(): Boolean {
+        return isActive &&
+            FreemiumManager.canUse(FreemiumManager.Feature.OCR_FALLBACK) &&
+            getSharedPreferences(TripAccessibilityService.PREFS_NAME, MODE_PRIVATE)
+                .getBoolean(TripAccessibilityService.KEY_READING_ENABLED, true)
+    }
+
     private fun captureAndRecognize() {
-        if (isProcessing || !FreemiumManager.canUse(FreemiumManager.Feature.OCR_FALLBACK)) return
+        if (isProcessing || !isReadingEnabled()) return
         val image = imageReader?.acquireLatestImage() ?: return
         isProcessing = true
 
@@ -152,6 +161,10 @@ class ScreenCaptureService : Service() {
             val inputImage = InputImage.fromBitmap(cropped, 0)
             recognizer.process(inputImage)
                 .addOnSuccessListener { visionText ->
+                    if (!isReadingEnabled()) {
+                        overlay.hide()
+                        return@addOnSuccessListener
+                    }
                     val text = visionText.text
                     if (text.isNotBlank()) {
                         getSharedPreferences("driver_rentable_debug", MODE_PRIVATE).edit()
@@ -161,12 +174,15 @@ class ScreenCaptureService : Service() {
 
                         val offers = TripTextParser.parseAll(RideApp.DIDI, text)
                         if (offers.isNotEmpty()) {
-                            val sig = offers.joinToString("|") {
-                                "${it.fare}:${it.totalDistanceKm}:${it.totalDurationMin}"
+                            val targets = TargetsStore.load(this)
+                            val offersSig = offers.joinToString("|") {
+                                "${it.fare}:${it.totalDistanceKm}:${it.totalDurationMin}:${it.pickupDistanceKm}"
                             }
-                            if (sig != lastSignature) {
+                            val targetsSig =
+                                "${targets.minPerKm}:${targets.minPerHour}:${targets.maxPickupKm}:${targets.kmPerGallon}:${targets.fuelPricePerGallon}:${targets.allowedZones}"
+                            val sig = "$offersSig@$targetsSig"
+                            if (!overlay.isVisible || sig != lastSignature) {
                                 lastSignature = sig
-                                val targets = TargetsStore.load(this)
                                 val results = offers.map { ProfitabilityCalculator.evaluate(it, targets) }
                                 overlay.showList(results)
                             }
@@ -185,6 +201,7 @@ class ScreenCaptureService : Service() {
     }
 
     private fun stopProjection() {
+        isActive = false
         handler.removeCallbacks(scanRunnable)
         virtualDisplay?.release()
         virtualDisplay = null

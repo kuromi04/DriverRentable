@@ -29,6 +29,9 @@ class FloatingVerdictOverlay(private val context: Context) {
     private var detailsView: TextView? = null
     private val hideRunnable = Runnable { hide() }
 
+    val isVisible: Boolean
+        get() = cardView != null
+
     fun show(result: EvaluationResult) {
         showList(listOf(result))
     }

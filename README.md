@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kuromi04/DriverRentable/releases/latest"><img src="https://img.shields.io/badge/Version-v1.0.2-10b981?style=for-the-badge&logo=android" alt="Version v1.0.2" /></a>
+  <a href="https://github.com/kuromi04/DriverRentable/releases/latest"><img src="https://img.shields.io/badge/Version-v1.0.3-10b981?style=for-the-badge&logo=android" alt="Version v1.0.3" /></a>
   <a href="https://kuromi04.github.io/DriverRentable/"><img src="https://img.shields.io/badge/Website-GitHub%20Pages-06b6d4?style=for-the-badge&logo=googlechrome" alt="Website" /></a>
   <a href="https://github.com/kuromi04/DriverRentable"><img src="https://img.shields.io/badge/Platform-Android%207%2B-3b82f6?style=for-the-badge&logo=android" alt="Android 7+" /></a>
   <a href="https://github.com/kuromi04"><img src="https://img.shields.io/badge/Author-kuromi04-f59e0b?style=for-the-badge&logo=github" alt="Author kuromi04" /></a>
@@ -19,7 +19,7 @@
 <p align="center">
   <a href="https://kuromi04.github.io/DriverRentable/">🌐 Página Oficial</a> ·
   <a href="https://github.com/kuromi04/DriverRentable/releases/latest">⬇️ Descargar APK</a> ·
-  <a href="#-novedades-v102">✨ Novedades v1.0.2</a> ·
+  <a href="#-novedades-v103">✨ Novedades v1.0.3</a> ·
   <a href="#-cuándo-es-rentable-un-viaje">🧮 Fórmulas</a>
 </p>
 
@@ -36,7 +36,14 @@ Mediante el servicio de accesibilidad (con respaldo de **Google ML Kit OCR** en 
 
 ---
 
-## ✨ Novedades `v1.0.2`
+## ✨ Novedades `v1.0.3` (Verificación Formal TLA+)
+
+- **Cero semáforos fantasma al detener lectura:** Los callbacks asíncronos de Google ML Kit (`TripAccessibilityService` y `ScreenCaptureService`) ahora revalidan el estado activo antes de dibujar el overlay.
+- **Reevaluación inmediata al cambiar de perfil o tras auto-ocultarse:** La caché `lastSignature` ahora incluye tus metas activas y el estado de visibilidad (`overlay.isVisible`), actualizando `ACEPTAR/RECHAZAR` al instante cuando cambias entre *Económico*, *Estándar* o *Exigente*.
+- **Aislamiento exacto de tarjetas en listas de inDrive:** Evita que una oferta tome por error las distancias del encabezado de la siguiente tarjeta en listas múltiples.
+- **Protección de recogida máxima en tarjetas de 1 distancia:** Detecta indicadores explícitos de recogida (`"a X km de ti"`, `"recogida"`, `"punto de encuentro"`) para no aprobar recogidas lejanas.
+
+### Novedades anteriores (`v1.0.2`)
 
 - **Solo servicios visibles:** `AccessibilityService` ahora filtra con `isVisibleToUser`, evitando leer tarjetas ocultas o en caché de listas (como DiDi).
 - **Cálculo de distancia corregido:** Se suman únicamente las 2 primeras distancias (recogida + viaje) en lugar de acumular distancias extra del texto.

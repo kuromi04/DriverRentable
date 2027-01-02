@@ -1,6 +1,6 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
-  "changelog": "Filtrado de nodos ocultos en listas (isVisibleToUser), corrección de suma de distancias y duración en el parser (evita $/km erróneos), y bloqueo reforzado de tarjetas de premios/bonos.",
+  "versionCode": 4,
+  "versionName": "1.0.3",
+  "changelog": "Verificación formal con TLA+: elimina semáforos fantasma tras detener lectura (callbacks OCR asíncronos), actualiza veredictos al instante tras cambiar metas o auto-ocultarse, corrige robo de distancias en listas de inDrive y detecta recogidas largas de una sola distancia.",
   "downloadUrl": "https://github.com/kuromi04/DriverRentable/releases/latest"
 }

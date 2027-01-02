@@ -77,14 +77,27 @@ class TripAccessibilityService : AccessibilityService() {
         }
     }
 
+    private fun isReadingEnabled(): Boolean {
+        return FreemiumManager.canUse(FreemiumManager.Feature.REALTIME_OVERLAY) &&
+            getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+                .getBoolean(KEY_READING_ENABLED, true)
+    }
+
     private fun handleOffers(app: RideApp, offers: List<com.driverrentable.app.model.TripOffer>) {
-        val signature = offers.joinToString("|") {
-            "${app.name}:${it.fare}:${it.totalDistanceKm}:${it.totalDurationMin}"
+        if (!isReadingEnabled()) {
+            if (::overlay.isInitialized) overlay.hide()
+            return
         }
-        if (signature == lastSignature) return
+        val targets = TargetsStore.load(this)
+        val offersSig = offers.joinToString("|") {
+            "${app.name}:${it.fare}:${it.totalDistanceKm}:${it.totalDurationMin}:${it.pickupDistanceKm}"
+        }
+        val targetsSig =
+            "${targets.minPerKm}:${targets.minPerHour}:${targets.maxPickupKm}:${targets.kmPerGallon}:${targets.fuelPricePerGallon}:${targets.allowedZones}"
+        val signature = "$offersSig@$targetsSig"
+        if (overlay.isVisible && signature == lastSignature) return
         lastSignature = signature
 
-        val targets = TargetsStore.load(this)
         val results = offers.map { ProfitabilityCalculator.evaluate(it, targets) }
         overlay.showList(results)
     }
@@ -117,6 +130,7 @@ class TripAccessibilityService : AccessibilityService() {
                     val inputImage = InputImage.fromBitmap(softBitmap, 0)
                     recognizer.process(inputImage)
                         .addOnSuccessListener { visionText ->
+                            if (!isReadingEnabled()) return@addOnSuccessListener
                             val ocrText = visionText.text
                             if (ocrText.isNotBlank()) {
                                 getSharedPreferences("driver_rentable_debug", MODE_PRIVATE).edit()
